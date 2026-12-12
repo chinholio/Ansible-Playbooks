@@ -1,0 +1,27 @@
+---
+# Get interfaces and L3 addressing (ios)
+- name: Get interfaces and L3 addressing (ios)
+  hosts: "{{ target | default('cisco_ios') }}"
+  gather_facts: false
+  connection: ansible.netcommon.network_cli
+  vars:
+    ansible_network_os: cisco.ios.ios
+  tasks:
+    - name: Read interfaces
+      cisco.ios.ios_interfaces:
+        state: gathered
+      register: ifaces
+    - name: Read L3 interfaces
+      cisco.ios.ios_l3_interfaces:
+        state: gathered
+      register: l3
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: get_interfaces
+          data: "{{ {'interfaces': ifaces.gathered, 'l3_interfaces': l3.gathered} }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output

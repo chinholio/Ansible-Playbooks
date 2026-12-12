@@ -1,0 +1,40 @@
+---
+# Create BIG-IP pool with members
+- name: Create BIG-IP pool with members
+  hosts: "{{ target | default('bigip') }}"
+  gather_facts: false
+  connection: httpapi
+  vars:
+    ansible_network_os: f5networks.f5_bigip.bigip
+    ansible_httpapi_use_ssl: true
+    ansible_httpapi_validate_certs: "{{ validate_certs | default(false) }}"
+    ansible_httpapi_port: 443
+  tasks:
+    - name: Create pool
+      f5networks.f5_modules.bigip_pool:
+        name: "{{ pool_name }}"
+        lb_method: "{{ lb_method | default('round-robin') }}"
+        monitors: "{{ pool_monitors | default(['/Common/http']) }}"
+        state: present
+      register: pool
+    - name: Add pool members
+      f5networks.f5_modules.bigip_pool_member:
+        pool: "{{ pool_name }}"
+        host: "{{ item.host }}"
+        port: "{{ item.port }}"
+        state: present
+      loop: "{{ pool_members }}"
+      register: members
+    - name: Collect results
+      ansible.builtin.set_fact:
+        member_results: "{{ members.results | map(attribute='item') | list }}"
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: create_pool
+          data: "{{ {'pool_changed': pool.changed, 'members': member_results, 'members_changed': members.changed} }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output

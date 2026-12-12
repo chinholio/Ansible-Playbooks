@@ -1,0 +1,26 @@
+---
+# Run show commands (ios)
+- name: Run show commands (ios)
+  hosts: "{{ target | default('cisco_ios') }}"
+  gather_facts: false
+  connection: ansible.netcommon.network_cli
+  vars:
+    ansible_network_os: cisco.ios.ios
+  tasks:
+    - name: Run show commands
+      cisco.ios.ios_command:
+        commands: "{{ show_commands | default(['show version', 'show ip interface brief']) }}"
+      register: cmd
+    - name: Pair each command with its output
+      ansible.builtin.set_fact:
+        cmd_map: "{{ dict(show_commands | default(['show version', 'show ip interface brief']) | zip(cmd.stdout_lines)) }}"
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: show_commands
+          data: "{{ cmd_map }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output

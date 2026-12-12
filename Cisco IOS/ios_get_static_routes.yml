@@ -1,0 +1,23 @@
+---
+# Get static routes (ios)
+- name: Get static routes (ios)
+  hosts: "{{ target | default('cisco_ios') }}"
+  gather_facts: false
+  connection: ansible.netcommon.network_cli
+  vars:
+    ansible_network_os: cisco.ios.ios
+  tasks:
+    - name: Read static routes
+      cisco.ios.ios_static_routes:
+        state: gathered
+      register: routes
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: get_static_routes
+          data: "{{ routes.gathered }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output

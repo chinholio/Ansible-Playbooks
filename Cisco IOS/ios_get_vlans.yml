@@ -1,0 +1,23 @@
+---
+# Get VLANs (ios)
+- name: Get VLANs (ios)
+  hosts: "{{ target | default('cisco_ios') }}"
+  gather_facts: false
+  connection: ansible.netcommon.network_cli
+  vars:
+    ansible_network_os: cisco.ios.ios
+  tasks:
+    - name: Read VLANs from device
+      cisco.ios.ios_vlans:
+        state: gathered
+      register: vlans
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: get_vlans
+          data: "{{ vlans.gathered }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output

@@ -1,0 +1,24 @@
+---
+# Create VLANs (ios)
+- name: Create VLANs (ios)
+  hosts: "{{ target | default('cisco_ios') }}"
+  gather_facts: false
+  connection: ansible.netcommon.network_cli
+  vars:
+    ansible_network_os: cisco.ios.ios
+  tasks:
+    - name: Merge VLANs
+      cisco.ios.ios_vlans:
+        config: "{{ vlans }}"
+        state: merged
+      register: result
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: create_vlans
+          data: "{{ {'before': result.before, 'after': result.after, 'commands': result.commands, 'changed': result.changed} }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output

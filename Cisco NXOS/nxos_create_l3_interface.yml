@@ -1,0 +1,27 @@
+---
+# Configure L3 interface address (nxos)
+- name: Configure L3 interface address (nxos)
+  hosts: "{{ target | default('cisco_nxos') }}"
+  gather_facts: false
+  connection: ansible.netcommon.network_cli
+  vars:
+    ansible_network_os: cisco.nxos.nxos
+  tasks:
+    - name: Merge L3 interface config
+      cisco.nxos.nxos_l3_interfaces:
+        config:
+          - name: "{{ interface_name }}"
+            ipv4:
+              - address: "{{ ipv4_address }}"
+        state: merged
+      register: result
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: create_l3_interface
+          data: "{{ {'before': result.before, 'after': result.after, 'commands': result.commands, 'changed': result.changed} }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output

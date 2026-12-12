@@ -1,0 +1,23 @@
+---
+# Get static routes (nxos)
+- name: Get static routes (nxos)
+  hosts: "{{ target | default('cisco_nxos') }}"
+  gather_facts: false
+  connection: ansible.netcommon.network_cli
+  vars:
+    ansible_network_os: cisco.nxos.nxos
+  tasks:
+    - name: Read static routes
+      cisco.nxos.nxos_static_routes:
+        state: gathered
+      register: routes
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: get_static_routes
+          data: "{{ routes.gathered }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output
