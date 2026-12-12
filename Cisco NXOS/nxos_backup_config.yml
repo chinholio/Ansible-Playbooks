@@ -1,0 +1,23 @@
+---
+# Backup running config (nxos)
+- name: Backup running config (nxos)
+  hosts: "{{ target | default('cisco_nxos') }}"
+  gather_facts: false
+  connection: ansible.netcommon.network_cli
+  vars:
+    ansible_network_os: cisco.nxos.nxos
+  tasks:
+    - name: Get running config
+      cisco.nxos.nxos_command:
+        commands: show running-config
+      register: cfg
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: backup_config
+          data: "{{ {'running_config': cfg.stdout[0]} }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output

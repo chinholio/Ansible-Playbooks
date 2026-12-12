@@ -1,0 +1,24 @@
+---
+# Push arbitrary config lines (nxos)
+- name: Push arbitrary config lines (nxos)
+  hosts: "{{ target | default('cisco_nxos') }}"
+  gather_facts: false
+  connection: ansible.netcommon.network_cli
+  vars:
+    ansible_network_os: cisco.nxos.nxos
+  tasks:
+    - name: Apply config lines
+      cisco.nxos.nxos_config:
+        lines: "{{ config_lines }}"
+        save_when: "{{ save_when | default('modified') }}"
+      register: result
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: push_config
+          data: "{{ {'commands': result.commands | default([]), 'changed': result.changed} }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output

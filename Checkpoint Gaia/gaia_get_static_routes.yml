@@ -1,0 +1,24 @@
+---
+# Get Gaia static routes
+- name: Get Gaia static routes
+  hosts: "{{ target | default('checkpoint_gaia') }}"
+  gather_facts: false
+  connection: httpapi
+  vars:
+    ansible_network_os: check_point.gaia.checkpoint
+    ansible_httpapi_use_ssl: true
+    ansible_httpapi_validate_certs: "{{ validate_certs | default(false) }}"
+  tasks:
+    - name: Query Get Gaia static routes
+      check_point.gaia.cp_gaia_static_route_facts:
+      register: result
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: get_static_routes
+          data: "{{ result.ansible_facts | default(result) }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output

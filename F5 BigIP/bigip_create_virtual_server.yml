@@ -1,0 +1,33 @@
+---
+# Create BIG-IP virtual server
+- name: Create BIG-IP virtual server
+  hosts: "{{ target | default('bigip') }}"
+  gather_facts: false
+  connection: httpapi
+  vars:
+    ansible_network_os: f5networks.f5_bigip.bigip
+    ansible_httpapi_use_ssl: true
+    ansible_httpapi_validate_certs: "{{ validate_certs | default(false) }}"
+    ansible_httpapi_port: 443
+  tasks:
+    - name: Create virtual server
+      f5networks.f5_modules.bigip_virtual_server:
+        name: "{{ vs_name }}"
+        destination: "{{ vs_address }}"
+        port: "{{ vs_port }}"
+        pool: "{{ pool_name | default(omit) }}"
+        profiles: "{{ vs_profiles | default(['http']) }}"
+        snat: "{{ vs_snat | default('Automap') }}"
+        state: present
+        enabled: true
+      register: result
+    - name: Build Itential output
+      ansible.builtin.set_fact:
+        itential_output:
+          status: success
+          device: "{{ inventory_hostname }}"
+          task: create_virtual_server
+          data: "{{ {'changed': result.changed, 'name': vs_name, 'destination': vs_address, 'port': vs_port} }}"
+    - name: Emit JSON for Itential
+      ansible.builtin.debug:
+        var: itential_output
