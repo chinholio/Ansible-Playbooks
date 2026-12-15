@@ -1,0 +1,66 @@
+---
+# Check Point Gaia: Create a Gaia static route.
+# Gateway 5 service: checkpoint-gaia-create-static-route
+- name: Register target device
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Add device to in-memory inventory
+      ansible.builtin.add_host:
+        name: "{{ device_host }}"
+        groups: itential_target
+        ansible_user: "{{ device_username }}"
+        ansible_password: "{{ device_password }}"
+        ansible_connection: ansible.netcommon.httpapi
+        ansible_network_os: check_point.gaia.checkpoint
+        ansible_httpapi_use_ssl: true
+        ansible_httpapi_validate_certs: "{{ validate_certs | default(false) | bool }}"
+        ansible_httpapi_port: "{{ device_port | default(443) }}"
+      no_log: true
+
+- name: Create a Gaia static route
+  hosts: itential_target
+  gather_facts: false
+  tasks:
+    - name: Run checkpoint-gaia-create-static-route
+      block:
+        - name: Create static route
+          check_point.gaia.cp_gaia_static_route:
+            address: "{{ route_address }}"
+            mask_length: "{{ route_mask_length }}"
+            type: gateway
+            next_hop:
+              - gateway: "{{ route_gateway }}"
+                priority: "{{ route_priority | default(1) }}"
+            comment: "{{ comment | default(omit) }}"
+            state: present
+          register: result
+          check_mode: "{{ dry_run | default(false) | bool }}"
+        - name: Build Itential output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: success
+              device: "{{ inventory_hostname }}"
+              task: checkpoint-gaia-create-static-route
+              changed: "{{ result.changed }}"
+              data: "{{ {'address': route_address, 'mask_length': route_mask_length, 'gateway': route_gateway} }}"
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+      rescue:
+        - name: Build Itential failure output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: failure
+              device: "{{ inventory_hostname }}"
+              task: checkpoint-gaia-create-static-route
+              changed: false
+              error: "{{ ansible_failed_result.msg | default('unknown error') }}"
+              data: {}
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+        - name: Fail the service run
+          ansible.builtin.fail:
+            msg: "checkpoint-gaia-create-static-route failed on {{ inventory_hostname }}"

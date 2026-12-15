@@ -1,0 +1,66 @@
+{
+  "$id": "f5os-create-vlan",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "device_host": {
+      "type": "string",
+      "description": "Hostname or IP of the target device.",
+      "examples": [
+        "192.0.2.10"
+      ]
+    },
+    "device_username": {
+      "type": "string",
+      "description": "Device username.",
+      "examples": [
+        "admin"
+      ]
+    },
+    "device_password": {
+      "type": "string",
+      "description": "Device password.",
+      "format": "password",
+      "writeOnly": true
+    },
+    "device_port": {
+      "type": "integer",
+      "description": "Management port.",
+      "minimum": 1,
+      "default": 8888
+    },
+    "validate_certs": {
+      "type": "boolean",
+      "description": "Validate the device TLS certificate.",
+      "default": false
+    },
+    "dry_run": {
+      "type": "boolean",
+      "description": "Run in check mode and make no changes.",
+      "default": false
+    },
+    "vlan_name": {
+      "type": "string",
+      "description": "VLAN name.",
+      "examples": [
+        "vlan-100"
+      ]
+    },
+    "vlan_id": {
+      "type": "integer",
+      "description": "VLAN ID.",
+      "minimum": 1,
+      "examples": [
+        100
+      ]
+    }
+  },
+  "required": [
+    "device_host",
+    "device_username",
+    "device_password",
+    "vlan_name",
+    "vlan_id"
+  ],
+  "additionalProperties": false
+}

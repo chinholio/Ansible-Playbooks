@@ -1,0 +1,7 @@
+# Python packages for the Gateway 5 service runtime
+objectpath
+simplejson
+jinja2
+netaddr
+cryptography
+packaging

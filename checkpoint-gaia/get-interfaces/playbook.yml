@@ -1,0 +1,57 @@
+---
+# Check Point Gaia: Read physical interfaces.
+# Gateway 5 service: checkpoint-gaia-get-interfaces
+- name: Register target device
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Add device to in-memory inventory
+      ansible.builtin.add_host:
+        name: "{{ device_host }}"
+        groups: itential_target
+        ansible_user: "{{ device_username }}"
+        ansible_password: "{{ device_password }}"
+        ansible_connection: ansible.netcommon.httpapi
+        ansible_network_os: check_point.gaia.checkpoint
+        ansible_httpapi_use_ssl: true
+        ansible_httpapi_validate_certs: "{{ validate_certs | default(false) | bool }}"
+        ansible_httpapi_port: "{{ device_port | default(443) }}"
+      no_log: true
+
+- name: Read physical interfaces
+  hosts: itential_target
+  gather_facts: false
+  tasks:
+    - name: Run checkpoint-gaia-get-interfaces
+      block:
+        - name: Query Gaia
+          check_point.gaia.cp_gaia_physical_interfaces_facts:
+          register: result
+        - name: Build Itential output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: success
+              device: "{{ inventory_hostname }}"
+              task: checkpoint-gaia-get-interfaces
+              changed: "{{ false }}"
+              data: "{{ result.ansible_facts | default(result) | dict2items | rejectattr('key', 'in', ['changed', 'invocation', 'failed', 'warnings', 'deprecations', 'ansible_facts']) | rejectattr('key', 'match', '^_') | items2dict }}"
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+      rescue:
+        - name: Build Itential failure output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: failure
+              device: "{{ inventory_hostname }}"
+              task: checkpoint-gaia-get-interfaces
+              changed: false
+              error: "{{ ansible_failed_result.msg | default('unknown error') }}"
+              data: {}
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+        - name: Fail the service run
+          ansible.builtin.fail:
+            msg: "checkpoint-gaia-get-interfaces failed on {{ inventory_hostname }}"

@@ -1,0 +1,66 @@
+---
+# F5OS: Create an F5OS LAG.
+# Gateway 5 service: f5os-create-lag
+- name: Register target device
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Add device to in-memory inventory
+      ansible.builtin.add_host:
+        name: "{{ device_host }}"
+        groups: itential_target
+        ansible_user: "{{ device_username }}"
+        ansible_password: "{{ device_password }}"
+        ansible_connection: ansible.netcommon.httpapi
+        ansible_network_os: f5networks.f5os.f5os
+        ansible_httpapi_use_ssl: true
+        ansible_httpapi_validate_certs: "{{ validate_certs | default(false) | bool }}"
+        ansible_httpapi_port: "{{ device_port | default(8888) }}"
+      no_log: true
+
+- name: Create an F5OS LAG
+  hosts: itential_target
+  gather_facts: false
+  tasks:
+    - name: Run f5os-create-lag
+      block:
+        - name: Create LAG
+          f5networks.f5os.f5os_lag:
+            name: "{{ lag_name }}"
+            config_members: "{{ lag_members }}"
+            lag_type: "{{ lag_type | default('lacp') }}"
+            mode: "{{ lag_mode | default('active') }}"
+            interval: "{{ lag_interval | default('slow') }}"
+            native_vlan: "{{ native_vlan | default(omit) }}"
+            trunk_vlans: "{{ trunk_vlans | default([]) }}"
+            state: present
+          register: result
+          check_mode: "{{ dry_run | default(false) | bool }}"
+        - name: Build Itential output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: success
+              device: "{{ inventory_hostname }}"
+              task: f5os-create-lag
+              changed: "{{ result.changed }}"
+              data: "{{ {'name': lag_name, 'members': lag_members} }}"
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+      rescue:
+        - name: Build Itential failure output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: failure
+              device: "{{ inventory_hostname }}"
+              task: f5os-create-lag
+              changed: false
+              error: "{{ ansible_failed_result.msg | default('unknown error') }}"
+              data: {}
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+        - name: Fail the service run
+          ansible.builtin.fail:
+            msg: "f5os-create-lag failed on {{ inventory_hostname }}"

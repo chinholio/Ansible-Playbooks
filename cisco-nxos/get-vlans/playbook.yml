@@ -1,0 +1,57 @@
+---
+# Cisco NX-OS: Read VLANs from the device.
+# Gateway 5 service: cisco-nxos-get-vlans
+- name: Register target device
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Add device to in-memory inventory
+      ansible.builtin.add_host:
+        name: "{{ device_host }}"
+        groups: itential_target
+        ansible_user: "{{ device_username }}"
+        ansible_password: "{{ device_password }}"
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.nxos.nxos
+        ansible_host_key_checking: "{{ host_key_checking | default(false) | bool }}"
+        ansible_port: "{{ device_port | default(22) }}"
+      no_log: true
+
+- name: Read VLANs from the device
+  hosts: itential_target
+  gather_facts: false
+  tasks:
+    - name: Run cisco-nxos-get-vlans
+      block:
+        - name: Read VLANs
+          cisco.nxos.nxos_vlans:
+            state: gathered
+          register: vlans
+        - name: Build Itential output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: success
+              device: "{{ inventory_hostname }}"
+              task: cisco-nxos-get-vlans
+              changed: "{{ false }}"
+              data: "{{ {'vlans': vlans.gathered} }}"
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+      rescue:
+        - name: Build Itential failure output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: failure
+              device: "{{ inventory_hostname }}"
+              task: cisco-nxos-get-vlans
+              changed: false
+              error: "{{ ansible_failed_result.msg | default('unknown error') }}"
+              data: {}
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+        - name: Fail the service run
+          ansible.builtin.fail:
+            msg: "cisco-nxos-get-vlans failed on {{ inventory_hostname }}"

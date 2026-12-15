@@ -1,0 +1,110 @@
+{
+  "$id": "f5-bigip-create-pool",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "device_host": {
+      "type": "string",
+      "description": "Hostname or IP of the target device.",
+      "examples": [
+        "192.0.2.10"
+      ]
+    },
+    "device_username": {
+      "type": "string",
+      "description": "Device username.",
+      "examples": [
+        "admin"
+      ]
+    },
+    "device_password": {
+      "type": "string",
+      "description": "Device password.",
+      "format": "password",
+      "writeOnly": true
+    },
+    "device_port": {
+      "type": "integer",
+      "description": "Management port.",
+      "minimum": 1,
+      "default": 443
+    },
+    "validate_certs": {
+      "type": "boolean",
+      "description": "Validate the device TLS certificate.",
+      "default": false
+    },
+    "dry_run": {
+      "type": "boolean",
+      "description": "Run in check mode and make no changes.",
+      "default": false
+    },
+    "pool_name": {
+      "type": "string",
+      "description": "Pool name.",
+      "examples": [
+        "web_pool"
+      ]
+    },
+    "lb_method": {
+      "type": "string",
+      "description": "Load balancing method.",
+      "default": "round-robin"
+    },
+    "pool_monitors": {
+      "type": "array",
+      "description": "Health monitors.",
+      "default": [
+        "/Common/http"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "pool_members": {
+      "type": "array",
+      "description": "Pool members.",
+      "examples": [
+        [
+          {
+            "address": "10.0.100.10",
+            "port": 80
+          }
+        ]
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Member IP address."
+          },
+          "port": {
+            "type": "integer",
+            "description": "Member port.",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "address",
+          "port"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "partition": {
+      "type": "string",
+      "description": "BIG-IP partition.",
+      "default": "Common"
+    }
+  },
+  "required": [
+    "device_host",
+    "device_username",
+    "device_password",
+    "pool_name",
+    "pool_members"
+  ],
+  "additionalProperties": false
+}

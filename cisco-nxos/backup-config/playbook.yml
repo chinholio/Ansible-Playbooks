@@ -1,0 +1,57 @@
+---
+# Cisco NX-OS: Return the running configuration as text. Output may contain sensitive hashes.
+# Gateway 5 service: cisco-nxos-backup-config
+- name: Register target device
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Add device to in-memory inventory
+      ansible.builtin.add_host:
+        name: "{{ device_host }}"
+        groups: itential_target
+        ansible_user: "{{ device_username }}"
+        ansible_password: "{{ device_password }}"
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.nxos.nxos
+        ansible_host_key_checking: "{{ host_key_checking | default(false) | bool }}"
+        ansible_port: "{{ device_port | default(22) }}"
+      no_log: true
+
+- name: Return the running configuration as text. Output may contain sensitive hashes
+  hosts: itential_target
+  gather_facts: false
+  tasks:
+    - name: Run cisco-nxos-backup-config
+      block:
+        - name: Get running config
+          cisco.nxos.nxos_command:
+            commands: show running-config
+          register: cfg
+        - name: Build Itential output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: success
+              device: "{{ inventory_hostname }}"
+              task: cisco-nxos-backup-config
+              changed: "{{ false }}"
+              data: "{{ {'running_config': cfg.stdout[0]} }}"
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+      rescue:
+        - name: Build Itential failure output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: failure
+              device: "{{ inventory_hostname }}"
+              task: cisco-nxos-backup-config
+              changed: false
+              error: "{{ ansible_failed_result.msg | default('unknown error') }}"
+              data: {}
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+        - name: Fail the service run
+          ansible.builtin.fail:
+            msg: "cisco-nxos-backup-config failed on {{ inventory_hostname }}"

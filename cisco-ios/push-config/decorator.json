@@ -1,0 +1,92 @@
+{
+  "$id": "cisco-ios-push-config",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "device_host": {
+      "type": "string",
+      "description": "Hostname or IP of the target device.",
+      "examples": [
+        "192.0.2.10"
+      ]
+    },
+    "device_username": {
+      "type": "string",
+      "description": "Device username.",
+      "examples": [
+        "admin"
+      ]
+    },
+    "device_password": {
+      "type": "string",
+      "description": "Device password.",
+      "format": "password",
+      "writeOnly": true
+    },
+    "device_port": {
+      "type": "integer",
+      "description": "Management port.",
+      "minimum": 1,
+      "default": 22
+    },
+    "host_key_checking": {
+      "type": "boolean",
+      "description": "Verify the SSH host key.",
+      "default": false
+    },
+    "enable_password": {
+      "type": "string",
+      "description": "Enable password, if required.",
+      "format": "password",
+      "writeOnly": true
+    },
+    "dry_run": {
+      "type": "boolean",
+      "description": "Run in check mode and make no changes.",
+      "default": false
+    },
+    "config_lines": {
+      "type": "array",
+      "description": "Configuration lines to apply.",
+      "examples": [
+        [
+          "description managed-by-itential"
+        ]
+      ],
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "parents": {
+      "type": "array",
+      "description": "Parent context lines, e.g. the interface to enter.",
+      "examples": [
+        [
+          "interface Loopback100"
+        ]
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "save_when": {
+      "type": "string",
+      "description": "When to save the running config to startup.",
+      "enum": [
+        "never",
+        "always",
+        "modified",
+        "changed"
+      ],
+      "default": "modified"
+    }
+  },
+  "required": [
+    "device_host",
+    "device_username",
+    "device_password",
+    "config_lines"
+  ],
+  "additionalProperties": false
+}

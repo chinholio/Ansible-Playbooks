@@ -1,0 +1,60 @@
+---
+# Cisco NX-OS: Apply arbitrary configuration lines.
+# Gateway 5 service: cisco-nxos-push-config
+- name: Register target device
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Add device to in-memory inventory
+      ansible.builtin.add_host:
+        name: "{{ device_host }}"
+        groups: itential_target
+        ansible_user: "{{ device_username }}"
+        ansible_password: "{{ device_password }}"
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.nxos.nxos
+        ansible_host_key_checking: "{{ host_key_checking | default(false) | bool }}"
+        ansible_port: "{{ device_port | default(22) }}"
+      no_log: true
+
+- name: Apply arbitrary configuration lines
+  hosts: itential_target
+  gather_facts: false
+  tasks:
+    - name: Run cisco-nxos-push-config
+      block:
+        - name: Apply config lines
+          cisco.nxos.nxos_config:
+            lines: "{{ config_lines }}"
+            parents: "{{ parents | default(omit) }}"
+            save_when: "{{ save_when | default('modified') }}"
+          register: result
+          check_mode: "{{ dry_run | default(false) | bool }}"
+        - name: Build Itential output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: success
+              device: "{{ inventory_hostname }}"
+              task: cisco-nxos-push-config
+              changed: "{{ result.changed }}"
+              data: "{{ {'commands': result.commands | default([])} }}"
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+      rescue:
+        - name: Build Itential failure output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: failure
+              device: "{{ inventory_hostname }}"
+              task: cisco-nxos-push-config
+              changed: false
+              error: "{{ ansible_failed_result.msg | default('unknown error') }}"
+              data: {}
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+        - name: Fail the service run
+          ansible.builtin.fail:
+            msg: "cisco-nxos-push-config failed on {{ inventory_hostname }}"

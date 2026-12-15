@@ -1,0 +1,124 @@
+{
+  "$id": "f5os-create-tenant",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "device_host": {
+      "type": "string",
+      "description": "Hostname or IP of the target device.",
+      "examples": [
+        "192.0.2.10"
+      ]
+    },
+    "device_username": {
+      "type": "string",
+      "description": "Device username.",
+      "examples": [
+        "admin"
+      ]
+    },
+    "device_password": {
+      "type": "string",
+      "description": "Device password.",
+      "format": "password",
+      "writeOnly": true
+    },
+    "device_port": {
+      "type": "integer",
+      "description": "Management port.",
+      "minimum": 1,
+      "default": 8888
+    },
+    "validate_certs": {
+      "type": "boolean",
+      "description": "Validate the device TLS certificate.",
+      "default": false
+    },
+    "dry_run": {
+      "type": "boolean",
+      "description": "Run in check mode and make no changes.",
+      "default": false
+    },
+    "tenant_name": {
+      "type": "string",
+      "description": "Tenant name.",
+      "examples": [
+        "tenant1"
+      ]
+    },
+    "tenant_image": {
+      "type": "string",
+      "description": "Tenant image name."
+    },
+    "tenant_nodes": {
+      "type": "array",
+      "description": "Node IDs.",
+      "default": [
+        1
+      ],
+      "items": {
+        "type": "integer"
+      }
+    },
+    "tenant_mgmt_ip": {
+      "type": "string",
+      "description": "Tenant management IP.",
+      "examples": [
+        "192.0.2.50"
+      ]
+    },
+    "tenant_mgmt_prefix": {
+      "type": "integer",
+      "description": "Management prefix length.",
+      "examples": [
+        24
+      ]
+    },
+    "tenant_mgmt_gateway": {
+      "type": "string",
+      "description": "Management gateway.",
+      "examples": [
+        "192.0.2.1"
+      ]
+    },
+    "tenant_vlans": {
+      "type": "array",
+      "description": "VLAN IDs for the tenant.",
+      "default": [],
+      "items": {
+        "type": "integer"
+      }
+    },
+    "tenant_cpu_cores": {
+      "type": "integer",
+      "description": "vCPU cores.",
+      "default": 4
+    },
+    "tenant_memory": {
+      "type": "integer",
+      "description": "Memory in MB.",
+      "default": 14848
+    },
+    "tenant_running_state": {
+      "type": "string",
+      "description": "Desired running state.",
+      "enum": [
+        "configured",
+        "provisioned",
+        "deployed"
+      ],
+      "default": "configured"
+    }
+  },
+  "required": [
+    "device_host",
+    "device_username",
+    "device_password",
+    "tenant_name",
+    "tenant_image",
+    "tenant_mgmt_ip",
+    "tenant_mgmt_prefix",
+    "tenant_mgmt_gateway"
+  ],
+  "additionalProperties": false
+}

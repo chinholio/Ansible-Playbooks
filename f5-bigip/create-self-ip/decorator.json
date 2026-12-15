@@ -1,0 +1,95 @@
+{
+  "$id": "f5-bigip-create-self-ip",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "device_host": {
+      "type": "string",
+      "description": "Hostname or IP of the target device.",
+      "examples": [
+        "192.0.2.10"
+      ]
+    },
+    "device_username": {
+      "type": "string",
+      "description": "Device username.",
+      "examples": [
+        "admin"
+      ]
+    },
+    "device_password": {
+      "type": "string",
+      "description": "Device password.",
+      "format": "password",
+      "writeOnly": true
+    },
+    "device_port": {
+      "type": "integer",
+      "description": "Management port.",
+      "minimum": 1,
+      "default": 443
+    },
+    "validate_certs": {
+      "type": "boolean",
+      "description": "Validate the device TLS certificate.",
+      "default": false
+    },
+    "dry_run": {
+      "type": "boolean",
+      "description": "Run in check mode and make no changes.",
+      "default": false
+    },
+    "selfip_name": {
+      "type": "string",
+      "description": "Self IP name.",
+      "examples": [
+        "internal-selfip"
+      ]
+    },
+    "selfip_address": {
+      "type": "string",
+      "description": "Self IP address.",
+      "examples": [
+        "10.0.100.5"
+      ]
+    },
+    "selfip_netmask": {
+      "type": "string",
+      "description": "Netmask.",
+      "examples": [
+        "255.255.255.0"
+      ]
+    },
+    "vlan_name": {
+      "type": "string",
+      "description": "VLAN to attach to.",
+      "examples": [
+        "internal"
+      ]
+    },
+    "allow_service": {
+      "type": "string",
+      "description": "Port lockdown.",
+      "default": "default"
+    },
+    "traffic_group": {
+      "type": "string",
+      "description": "Traffic group."
+    },
+    "partition": {
+      "type": "string",
+      "description": "BIG-IP partition.",
+      "default": "Common"
+    }
+  },
+  "required": [
+    "device_host",
+    "device_username",
+    "device_password",
+    "selfip_name",
+    "selfip_address",
+    "selfip_netmask",
+    "vlan_name"
+  ],
+  "additionalProperties": false
+}

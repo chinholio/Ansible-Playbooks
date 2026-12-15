@@ -1,0 +1,81 @@
+{
+  "$id": "cisco-nxos-create-vlans",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "device_host": {
+      "type": "string",
+      "description": "Hostname or IP of the target device.",
+      "examples": [
+        "192.0.2.10"
+      ]
+    },
+    "device_username": {
+      "type": "string",
+      "description": "Device username.",
+      "examples": [
+        "admin"
+      ]
+    },
+    "device_password": {
+      "type": "string",
+      "description": "Device password.",
+      "format": "password",
+      "writeOnly": true
+    },
+    "device_port": {
+      "type": "integer",
+      "description": "Management port.",
+      "minimum": 1,
+      "default": 22
+    },
+    "host_key_checking": {
+      "type": "boolean",
+      "description": "Verify the SSH host key.",
+      "default": false
+    },
+    "dry_run": {
+      "type": "boolean",
+      "description": "Run in check mode and make no changes.",
+      "default": false
+    },
+    "vlans": {
+      "type": "array",
+      "description": "VLANs to configure.",
+      "examples": [
+        [
+          {
+            "vlan_id": 100,
+            "name": "example_vlan"
+          }
+        ]
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "vlan_id": {
+            "type": "integer",
+            "description": "VLAN ID.",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "VLAN name."
+          }
+        },
+        "required": [
+          "vlan_id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "device_host",
+    "device_username",
+    "device_password",
+    "vlans"
+  ],
+  "additionalProperties": false
+}

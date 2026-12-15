@@ -1,0 +1,71 @@
+{
+  "$id": "cisco-ios-create-static-route",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "device_host": {
+      "type": "string",
+      "description": "Hostname or IP of the target device.",
+      "examples": [
+        "192.0.2.10"
+      ]
+    },
+    "device_username": {
+      "type": "string",
+      "description": "Device username.",
+      "examples": [
+        "admin"
+      ]
+    },
+    "device_password": {
+      "type": "string",
+      "description": "Device password.",
+      "format": "password",
+      "writeOnly": true
+    },
+    "device_port": {
+      "type": "integer",
+      "description": "Management port.",
+      "minimum": 1,
+      "default": 22
+    },
+    "host_key_checking": {
+      "type": "boolean",
+      "description": "Verify the SSH host key.",
+      "default": false
+    },
+    "enable_password": {
+      "type": "string",
+      "description": "Enable password, if required.",
+      "format": "password",
+      "writeOnly": true
+    },
+    "dry_run": {
+      "type": "boolean",
+      "description": "Run in check mode and make no changes.",
+      "default": false
+    },
+    "route_dest": {
+      "type": "string",
+      "description": "Destination prefix in CIDR notation.",
+      "examples": [
+        "10.20.0.0/16"
+      ]
+    },
+    "route_next_hop": {
+      "type": "string",
+      "description": "Next-hop IPv4 address.",
+      "examples": [
+        "10.0.100.254"
+      ]
+    }
+  },
+  "required": [
+    "device_host",
+    "device_username",
+    "device_password",
+    "route_dest",
+    "route_next_hop"
+  ],
+  "additionalProperties": false
+}

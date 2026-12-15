@@ -1,0 +1,62 @@
+---
+# Cisco IOS: Create or update VLANs (merged).
+# Gateway 5 service: cisco-ios-create-vlans
+- name: Register target device
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Add device to in-memory inventory
+      ansible.builtin.add_host:
+        name: "{{ device_host }}"
+        groups: itential_target
+        ansible_user: "{{ device_username }}"
+        ansible_password: "{{ device_password }}"
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.ios.ios
+        ansible_host_key_checking: "{{ host_key_checking | default(false) | bool }}"
+        ansible_port: "{{ device_port | default(22) }}"
+        ansible_become: "{{ enable_password is defined and enable_password | length > 0 }}"
+        ansible_become_method: enable
+        ansible_become_password: "{{ enable_password | default('') }}"
+      no_log: true
+
+- name: Create or update VLANs (merged)
+  hosts: itential_target
+  gather_facts: false
+  tasks:
+    - name: Run cisco-ios-create-vlans
+      block:
+        - name: Merge VLANs
+          cisco.ios.ios_vlans:
+            config: "{{ vlans }}"
+            state: merged
+          register: result
+          check_mode: "{{ dry_run | default(false) | bool }}"
+        - name: Build Itential output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: success
+              device: "{{ inventory_hostname }}"
+              task: cisco-ios-create-vlans
+              changed: "{{ result.changed }}"
+              data: "{{ {'before': result.before, 'after': result.after | default(none), 'commands': result.commands} }}"
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+      rescue:
+        - name: Build Itential failure output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: failure
+              device: "{{ inventory_hostname }}"
+              task: cisco-ios-create-vlans
+              changed: false
+              error: "{{ ansible_failed_result.msg | default('unknown error') }}"
+              data: {}
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+        - name: Fail the service run
+          ansible.builtin.fail:
+            msg: "cisco-ios-create-vlans failed on {{ inventory_hostname }}"

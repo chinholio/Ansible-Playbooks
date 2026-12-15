@@ -1,0 +1,90 @@
+{
+  "$id": "f5-bigip-create-vlan",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "device_host": {
+      "type": "string",
+      "description": "Hostname or IP of the target device.",
+      "examples": [
+        "192.0.2.10"
+      ]
+    },
+    "device_username": {
+      "type": "string",
+      "description": "Device username.",
+      "examples": [
+        "admin"
+      ]
+    },
+    "device_password": {
+      "type": "string",
+      "description": "Device password.",
+      "format": "password",
+      "writeOnly": true
+    },
+    "device_port": {
+      "type": "integer",
+      "description": "Management port.",
+      "minimum": 1,
+      "default": 443
+    },
+    "validate_certs": {
+      "type": "boolean",
+      "description": "Validate the device TLS certificate.",
+      "default": false
+    },
+    "dry_run": {
+      "type": "boolean",
+      "description": "Run in check mode and make no changes.",
+      "default": false
+    },
+    "vlan_name": {
+      "type": "string",
+      "description": "VLAN name.",
+      "examples": [
+        "internal"
+      ]
+    },
+    "vlan_tag": {
+      "type": "integer",
+      "description": "VLAN tag.",
+      "minimum": 1,
+      "examples": [
+        100
+      ]
+    },
+    "untagged_interfaces": {
+      "type": "array",
+      "description": "Untagged interfaces.",
+      "examples": [
+        [
+          "1.1"
+        ]
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "tagged_interfaces": {
+      "type": "array",
+      "description": "Tagged interfaces.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "partition": {
+      "type": "string",
+      "description": "BIG-IP partition.",
+      "default": "Common"
+    }
+  },
+  "required": [
+    "device_host",
+    "device_username",
+    "device_password",
+    "vlan_name",
+    "vlan_tag"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,66 @@
+---
+# F5 BIG-IP: Create a virtual server.
+# Gateway 5 service: f5-bigip-create-virtual-server
+- name: Register target device
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Add device to in-memory inventory
+      ansible.builtin.add_host:
+        name: "{{ device_host }}"
+        groups: itential_target
+        ansible_user: "{{ device_username }}"
+        ansible_password: "{{ device_password }}"
+        ansible_connection: ansible.netcommon.httpapi
+        ansible_network_os: f5networks.f5_bigip.bigip
+        ansible_httpapi_use_ssl: true
+        ansible_httpapi_validate_certs: "{{ validate_certs | default(false) | bool }}"
+        ansible_httpapi_port: "{{ device_port | default(443) }}"
+      no_log: true
+
+- name: Create a virtual server
+  hosts: itential_target
+  gather_facts: false
+  tasks:
+    - name: Run f5-bigip-create-virtual-server
+      block:
+        - name: Create virtual server
+          f5networks.f5_modules.bigip_virtual_server:
+            name: "{{ vs_name }}"
+            destination: "{{ vs_destination }}"
+            port: "{{ vs_port }}"
+            pool: "{{ pool_name | default(omit) }}"
+            profiles: "{{ vs_profiles | default(['http']) }}"
+            snat: "{{ vs_snat | default('automap') }}"
+            partition: "{{ partition | default('Common') }}"
+            state: enabled
+          register: result
+          check_mode: "{{ dry_run | default(false) | bool }}"
+        - name: Build Itential output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: success
+              device: "{{ inventory_hostname }}"
+              task: f5-bigip-create-virtual-server
+              changed: "{{ result.changed }}"
+              data: "{{ {'name': vs_name, 'destination': vs_destination, 'port': vs_port} }}"
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+      rescue:
+        - name: Build Itential failure output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: failure
+              device: "{{ inventory_hostname }}"
+              task: f5-bigip-create-virtual-server
+              changed: false
+              error: "{{ ansible_failed_result.msg | default('unknown error') }}"
+              data: {}
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+        - name: Fail the service run
+          ansible.builtin.fail:
+            msg: "f5-bigip-create-virtual-server failed on {{ inventory_hostname }}"

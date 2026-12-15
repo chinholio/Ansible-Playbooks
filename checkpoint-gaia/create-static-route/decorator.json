@@ -1,0 +1,84 @@
+{
+  "$id": "checkpoint-gaia-create-static-route",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "device_host": {
+      "type": "string",
+      "description": "Hostname or IP of the target device.",
+      "examples": [
+        "192.0.2.10"
+      ]
+    },
+    "device_username": {
+      "type": "string",
+      "description": "Device username.",
+      "examples": [
+        "admin"
+      ]
+    },
+    "device_password": {
+      "type": "string",
+      "description": "Device password.",
+      "format": "password",
+      "writeOnly": true
+    },
+    "device_port": {
+      "type": "integer",
+      "description": "Management port.",
+      "minimum": 1,
+      "default": 443
+    },
+    "validate_certs": {
+      "type": "boolean",
+      "description": "Validate the device TLS certificate.",
+      "default": false
+    },
+    "dry_run": {
+      "type": "boolean",
+      "description": "Run in check mode and make no changes.",
+      "default": false
+    },
+    "route_address": {
+      "type": "string",
+      "description": "Destination network.",
+      "examples": [
+        "10.20.0.0"
+      ]
+    },
+    "route_mask_length": {
+      "type": "integer",
+      "description": "Mask length.",
+      "minimum": 0,
+      "examples": [
+        16
+      ]
+    },
+    "route_gateway": {
+      "type": "string",
+      "description": "Next-hop gateway.",
+      "examples": [
+        "10.0.100.254"
+      ]
+    },
+    "route_priority": {
+      "type": "integer",
+      "description": "Next-hop priority.",
+      "minimum": 1,
+      "default": 1
+    },
+    "comment": {
+      "type": "string",
+      "description": "Comment."
+    }
+  },
+  "required": [
+    "device_host",
+    "device_username",
+    "device_password",
+    "route_address",
+    "route_mask_length",
+    "route_gateway"
+  ],
+  "additionalProperties": false
+}

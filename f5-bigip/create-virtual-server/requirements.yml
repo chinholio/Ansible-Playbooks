@@ -1,0 +1,8 @@
+---
+collections:
+  - name: f5networks.f5_bigip
+    version: ">=3.15.0"
+  - name: f5networks.f5_modules
+    version: ">=1.40.0"
+  - name: ansible.netcommon
+    version: ">=8.0.0"

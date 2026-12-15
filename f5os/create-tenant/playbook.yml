@@ -1,0 +1,69 @@
+---
+# F5OS: Create an F5OS tenant.
+# Gateway 5 service: f5os-create-tenant
+- name: Register target device
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Add device to in-memory inventory
+      ansible.builtin.add_host:
+        name: "{{ device_host }}"
+        groups: itential_target
+        ansible_user: "{{ device_username }}"
+        ansible_password: "{{ device_password }}"
+        ansible_connection: ansible.netcommon.httpapi
+        ansible_network_os: f5networks.f5os.f5os
+        ansible_httpapi_use_ssl: true
+        ansible_httpapi_validate_certs: "{{ validate_certs | default(false) | bool }}"
+        ansible_httpapi_port: "{{ device_port | default(8888) }}"
+      no_log: true
+
+- name: Create an F5OS tenant
+  hosts: itential_target
+  gather_facts: false
+  tasks:
+    - name: Run f5os-create-tenant
+      block:
+        - name: Create tenant
+          f5networks.f5os.f5os_tenant:
+            name: "{{ tenant_name }}"
+            image_name: "{{ tenant_image }}"
+            nodes: "{{ tenant_nodes | default([1]) }}"
+            mgmt_ip: "{{ tenant_mgmt_ip }}"
+            mgmt_prefix: "{{ tenant_mgmt_prefix }}"
+            mgmt_gateway: "{{ tenant_mgmt_gateway }}"
+            vlans: "{{ tenant_vlans | default([]) }}"
+            cpu_cores: "{{ tenant_cpu_cores | default(4) }}"
+            memory: "{{ tenant_memory | default(14848) }}"
+            running_state: "{{ tenant_running_state | default('configured') }}"
+            state: present
+          register: result
+          check_mode: "{{ dry_run | default(false) | bool }}"
+        - name: Build Itential output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: success
+              device: "{{ inventory_hostname }}"
+              task: f5os-create-tenant
+              changed: "{{ result.changed }}"
+              data: "{{ {'name': tenant_name, 'image': tenant_image} }}"
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+      rescue:
+        - name: Build Itential failure output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: failure
+              device: "{{ inventory_hostname }}"
+              task: f5os-create-tenant
+              changed: false
+              error: "{{ ansible_failed_result.msg | default('unknown error') }}"
+              data: {}
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+        - name: Fail the service run
+          ansible.builtin.fail:
+            msg: "f5os-create-tenant failed on {{ inventory_hostname }}"

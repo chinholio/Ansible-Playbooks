@@ -1,0 +1,64 @@
+---
+# Cisco IOS: Run read-only show commands and return output keyed by command.
+# Gateway 5 service: cisco-ios-run-show-commands
+- name: Register target device
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Add device to in-memory inventory
+      ansible.builtin.add_host:
+        name: "{{ device_host }}"
+        groups: itential_target
+        ansible_user: "{{ device_username }}"
+        ansible_password: "{{ device_password }}"
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.ios.ios
+        ansible_host_key_checking: "{{ host_key_checking | default(false) | bool }}"
+        ansible_port: "{{ device_port | default(22) }}"
+        ansible_become: "{{ enable_password is defined and enable_password | length > 0 }}"
+        ansible_become_method: enable
+        ansible_become_password: "{{ enable_password | default('') }}"
+      no_log: true
+
+- name: Run read-only show commands and return output keyed by command
+  hosts: itential_target
+  gather_facts: false
+  tasks:
+    - name: Run cisco-ios-run-show-commands
+      block:
+        - name: Only allow show commands
+          ansible.builtin.assert:
+            that: "{{ show_commands | reject('match', '^ *show( |$)') | list | length == 0 }}"
+            fail_msg: Only show commands are permitted
+        - name: Run show commands
+          cisco.ios.ios_command:
+            commands: "{{ show_commands }}"
+          register: cmd
+        - name: Build Itential output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: success
+              device: "{{ inventory_hostname }}"
+              task: cisco-ios-run-show-commands
+              changed: "{{ false }}"
+              data: "{{ dict(show_commands | zip(cmd.stdout_lines)) }}"
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+      rescue:
+        - name: Build Itential failure output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: failure
+              device: "{{ inventory_hostname }}"
+              task: cisco-ios-run-show-commands
+              changed: false
+              error: "{{ ansible_failed_result.msg | default('unknown error') }}"
+              data: {}
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+        - name: Fail the service run
+          ansible.builtin.fail:
+            msg: "cisco-ios-run-show-commands failed on {{ inventory_hostname }}"

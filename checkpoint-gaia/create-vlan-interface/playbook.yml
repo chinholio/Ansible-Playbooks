@@ -1,0 +1,64 @@
+---
+# Check Point Gaia: Create a Gaia VLAN interface.
+# Gateway 5 service: checkpoint-gaia-create-vlan-interface
+- name: Register target device
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Add device to in-memory inventory
+      ansible.builtin.add_host:
+        name: "{{ device_host }}"
+        groups: itential_target
+        ansible_user: "{{ device_username }}"
+        ansible_password: "{{ device_password }}"
+        ansible_connection: ansible.netcommon.httpapi
+        ansible_network_os: check_point.gaia.checkpoint
+        ansible_httpapi_use_ssl: true
+        ansible_httpapi_validate_certs: "{{ validate_certs | default(false) | bool }}"
+        ansible_httpapi_port: "{{ device_port | default(443) }}"
+      no_log: true
+
+- name: Create a Gaia VLAN interface
+  hosts: itential_target
+  gather_facts: false
+  tasks:
+    - name: Run checkpoint-gaia-create-vlan-interface
+      block:
+        - name: Create VLAN interface
+          check_point.gaia.cp_gaia_vlan_interface:
+            name: "{{ vlan_interface_name }}"
+            ipv4_address: "{{ ipv4_address }}"
+            ipv4_mask_length: "{{ ipv4_mask_length }}"
+            comments: "{{ comments | default(omit) }}"
+            enabled: true
+            state: present
+          register: result
+          check_mode: "{{ dry_run | default(false) | bool }}"
+        - name: Build Itential output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: success
+              device: "{{ inventory_hostname }}"
+              task: checkpoint-gaia-create-vlan-interface
+              changed: "{{ result.changed }}"
+              data: "{{ {'name': vlan_interface_name, 'ipv4_address': ipv4_address} }}"
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+      rescue:
+        - name: Build Itential failure output
+          ansible.builtin.set_fact:
+            itential_output:
+              status: failure
+              device: "{{ inventory_hostname }}"
+              task: checkpoint-gaia-create-vlan-interface
+              changed: false
+              error: "{{ ansible_failed_result.msg | default('unknown error') }}"
+              data: {}
+        - name: Emit JSON for Itential
+          ansible.builtin.debug:
+            var: itential_output
+        - name: Fail the service run
+          ansible.builtin.fail:
+            msg: "checkpoint-gaia-create-vlan-interface failed on {{ inventory_hostname }}"

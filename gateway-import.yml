@@ -1,0 +1,3091 @@
+---
+repositories:
+- name: chinholio-ansible-playbooks
+  description: Ansible playbooks for network automation
+  url: https://github.com/chinholio/Ansible-Playbooks.git
+  reference: master
+  tags:
+  - ansible
+services:
+- name: cisco-ios-get-facts
+  type: ansible-playbook
+  description: Gather device facts and network resources.
+  decorator: cisco-ios-get-facts-decorator
+  working-directory: cisco-ios/get-facts
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-ios
+  - recon
+- name: cisco-ios-run-show-commands
+  type: ansible-playbook
+  description: Run read-only show commands and return output keyed by command.
+  decorator: cisco-ios-run-show-commands-decorator
+  working-directory: cisco-ios/run-show-commands
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-ios
+  - recon
+- name: cisco-ios-backup-config
+  type: ansible-playbook
+  description: Return the running configuration as text. Output may contain sensitive hashes.
+  decorator: cisco-ios-backup-config-decorator
+  working-directory: cisco-ios/backup-config
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-ios
+  - recon
+- name: cisco-ios-get-vlans
+  type: ansible-playbook
+  description: Read VLANs from the device.
+  decorator: cisco-ios-get-vlans-decorator
+  working-directory: cisco-ios/get-vlans
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-ios
+  - recon
+- name: cisco-ios-get-interfaces
+  type: ansible-playbook
+  description: Read interface settings and L3 addressing.
+  decorator: cisco-ios-get-interfaces-decorator
+  working-directory: cisco-ios/get-interfaces
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-ios
+  - recon
+- name: cisco-ios-get-static-routes
+  type: ansible-playbook
+  description: Read static routes.
+  decorator: cisco-ios-get-static-routes-decorator
+  working-directory: cisco-ios/get-static-routes
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-ios
+  - recon
+- name: cisco-ios-create-vlans
+  type: ansible-playbook
+  description: Create or update VLANs (merged).
+  decorator: cisco-ios-create-vlans-decorator
+  working-directory: cisco-ios/create-vlans
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-ios
+  - create
+- name: cisco-ios-create-l3-interface
+  type: ansible-playbook
+  description: Set an IPv4 address on an interface (merged).
+  decorator: cisco-ios-create-l3-interface-decorator
+  working-directory: cisco-ios/create-l3-interface
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-ios
+  - create
+- name: cisco-ios-create-static-route
+  type: ansible-playbook
+  description: Create an IPv4 static route (merged).
+  decorator: cisco-ios-create-static-route-decorator
+  working-directory: cisco-ios/create-static-route
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-ios
+  - create
+- name: cisco-ios-push-config
+  type: ansible-playbook
+  description: Apply arbitrary configuration lines.
+  decorator: cisco-ios-push-config-decorator
+  working-directory: cisco-ios/push-config
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-ios
+  - create
+- name: cisco-nxos-get-facts
+  type: ansible-playbook
+  description: Gather device facts and network resources.
+  decorator: cisco-nxos-get-facts-decorator
+  working-directory: cisco-nxos/get-facts
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-nxos
+  - recon
+- name: cisco-nxos-run-show-commands
+  type: ansible-playbook
+  description: Run read-only show commands and return output keyed by command.
+  decorator: cisco-nxos-run-show-commands-decorator
+  working-directory: cisco-nxos/run-show-commands
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-nxos
+  - recon
+- name: cisco-nxos-backup-config
+  type: ansible-playbook
+  description: Return the running configuration as text. Output may contain sensitive hashes.
+  decorator: cisco-nxos-backup-config-decorator
+  working-directory: cisco-nxos/backup-config
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-nxos
+  - recon
+- name: cisco-nxos-get-vlans
+  type: ansible-playbook
+  description: Read VLANs from the device.
+  decorator: cisco-nxos-get-vlans-decorator
+  working-directory: cisco-nxos/get-vlans
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-nxos
+  - recon
+- name: cisco-nxos-get-interfaces
+  type: ansible-playbook
+  description: Read interface settings and L3 addressing.
+  decorator: cisco-nxos-get-interfaces-decorator
+  working-directory: cisco-nxos/get-interfaces
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-nxos
+  - recon
+- name: cisco-nxos-get-static-routes
+  type: ansible-playbook
+  description: Read static routes.
+  decorator: cisco-nxos-get-static-routes-decorator
+  working-directory: cisco-nxos/get-static-routes
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-nxos
+  - recon
+- name: cisco-nxos-create-vlans
+  type: ansible-playbook
+  description: Create or update VLANs (merged).
+  decorator: cisco-nxos-create-vlans-decorator
+  working-directory: cisco-nxos/create-vlans
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-nxos
+  - create
+- name: cisco-nxos-create-l3-interface
+  type: ansible-playbook
+  description: Set an IPv4 address on an interface (merged).
+  decorator: cisco-nxos-create-l3-interface-decorator
+  working-directory: cisco-nxos/create-l3-interface
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-nxos
+  - create
+- name: cisco-nxos-create-static-route
+  type: ansible-playbook
+  description: Create an IPv4 static route (merged).
+  decorator: cisco-nxos-create-static-route-decorator
+  working-directory: cisco-nxos/create-static-route
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-nxos
+  - create
+- name: cisco-nxos-push-config
+  type: ansible-playbook
+  description: Apply arbitrary configuration lines.
+  decorator: cisco-nxos-push-config-decorator
+  working-directory: cisco-nxos/push-config
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - cisco-nxos
+  - create
+- name: f5os-get-device-info
+  type: ansible-playbook
+  description: Gather F5OS device information.
+  decorator: f5os-get-device-info-decorator
+  working-directory: f5os/get-device-info
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5os
+  - recon
+- name: f5os-get-vlans
+  type: ansible-playbook
+  description: Read VLANs.
+  decorator: f5os-get-vlans-decorator
+  working-directory: f5os/get-vlans
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5os
+  - recon
+- name: f5os-get-interfaces
+  type: ansible-playbook
+  description: Read interfaces and LAGs.
+  decorator: f5os-get-interfaces-decorator
+  working-directory: f5os/get-interfaces
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5os
+  - recon
+- name: f5os-get-tenants
+  type: ansible-playbook
+  description: Read tenants and tenant images.
+  decorator: f5os-get-tenants-decorator
+  working-directory: f5os/get-tenants
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5os
+  - recon
+- name: f5os-create-vlan
+  type: ansible-playbook
+  description: Create an F5OS VLAN.
+  decorator: f5os-create-vlan-decorator
+  working-directory: f5os/create-vlan
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5os
+  - create
+- name: f5os-create-lag
+  type: ansible-playbook
+  description: Create an F5OS LAG.
+  decorator: f5os-create-lag-decorator
+  working-directory: f5os/create-lag
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5os
+  - create
+- name: f5os-create-tenant
+  type: ansible-playbook
+  description: Create an F5OS tenant.
+  decorator: f5os-create-tenant-decorator
+  working-directory: f5os/create-tenant
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5os
+  - create
+- name: f5-bigip-get-device-info
+  type: ansible-playbook
+  description: Gather BIG-IP device information.
+  decorator: f5-bigip-get-device-info-decorator
+  working-directory: f5-bigip/get-device-info
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5-bigip
+  - recon
+- name: f5-bigip-get-pools
+  type: ansible-playbook
+  description: Read LTM pools.
+  decorator: f5-bigip-get-pools-decorator
+  working-directory: f5-bigip/get-pools
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5-bigip
+  - recon
+- name: f5-bigip-get-virtual-servers
+  type: ansible-playbook
+  description: Read virtual servers.
+  decorator: f5-bigip-get-virtual-servers-decorator
+  working-directory: f5-bigip/get-virtual-servers
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5-bigip
+  - recon
+- name: f5-bigip-get-nodes
+  type: ansible-playbook
+  description: Read LTM nodes.
+  decorator: f5-bigip-get-nodes-decorator
+  working-directory: f5-bigip/get-nodes
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5-bigip
+  - recon
+- name: f5-bigip-get-networking
+  type: ansible-playbook
+  description: Read VLANs and self IPs.
+  decorator: f5-bigip-get-networking-decorator
+  working-directory: f5-bigip/get-networking
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5-bigip
+  - recon
+- name: f5-bigip-create-vlan
+  type: ansible-playbook
+  description: Create a BIG-IP VLAN.
+  decorator: f5-bigip-create-vlan-decorator
+  working-directory: f5-bigip/create-vlan
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5-bigip
+  - create
+- name: f5-bigip-create-self-ip
+  type: ansible-playbook
+  description: Create a BIG-IP self IP.
+  decorator: f5-bigip-create-self-ip-decorator
+  working-directory: f5-bigip/create-self-ip
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5-bigip
+  - create
+- name: f5-bigip-create-node
+  type: ansible-playbook
+  description: Create an LTM node.
+  decorator: f5-bigip-create-node-decorator
+  working-directory: f5-bigip/create-node
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5-bigip
+  - create
+- name: f5-bigip-create-pool
+  type: ansible-playbook
+  description: Create an LTM pool and add members.
+  decorator: f5-bigip-create-pool-decorator
+  working-directory: f5-bigip/create-pool
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5-bigip
+  - create
+- name: f5-bigip-create-virtual-server
+  type: ansible-playbook
+  description: Create a virtual server.
+  decorator: f5-bigip-create-virtual-server-decorator
+  working-directory: f5-bigip/create-virtual-server
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5-bigip
+  - create
+- name: f5-bigip-save-config
+  type: ansible-playbook
+  description: Save the running configuration to disk.
+  decorator: f5-bigip-save-config-decorator
+  working-directory: f5-bigip/save-config
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - f5-bigip
+  - create
+- name: checkpoint-gaia-get-version
+  type: ansible-playbook
+  description: Read Gaia version.
+  decorator: checkpoint-gaia-get-version-decorator
+  working-directory: checkpoint-gaia/get-version
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - recon
+- name: checkpoint-gaia-get-hostname
+  type: ansible-playbook
+  description: Read hostname.
+  decorator: checkpoint-gaia-get-hostname-decorator
+  working-directory: checkpoint-gaia/get-hostname
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - recon
+- name: checkpoint-gaia-get-interfaces
+  type: ansible-playbook
+  description: Read physical interfaces.
+  decorator: checkpoint-gaia-get-interfaces-decorator
+  working-directory: checkpoint-gaia/get-interfaces
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - recon
+- name: checkpoint-gaia-get-vlan-interfaces
+  type: ansible-playbook
+  description: Read VLAN interfaces.
+  decorator: checkpoint-gaia-get-vlan-interfaces-decorator
+  working-directory: checkpoint-gaia/get-vlan-interfaces
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - recon
+- name: checkpoint-gaia-get-static-routes
+  type: ansible-playbook
+  description: Read static routes.
+  decorator: checkpoint-gaia-get-static-routes-decorator
+  working-directory: checkpoint-gaia/get-static-routes
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - recon
+- name: checkpoint-gaia-get-dns
+  type: ansible-playbook
+  description: Read DNS settings.
+  decorator: checkpoint-gaia-get-dns-decorator
+  working-directory: checkpoint-gaia/get-dns
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - recon
+- name: checkpoint-gaia-get-ntp
+  type: ansible-playbook
+  description: Read NTP settings.
+  decorator: checkpoint-gaia-get-ntp-decorator
+  working-directory: checkpoint-gaia/get-ntp
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - recon
+- name: checkpoint-gaia-create-vlan-interface
+  type: ansible-playbook
+  description: Create a Gaia VLAN interface.
+  decorator: checkpoint-gaia-create-vlan-interface-decorator
+  working-directory: checkpoint-gaia/create-vlan-interface
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - create
+- name: checkpoint-gaia-create-static-route
+  type: ansible-playbook
+  description: Create a Gaia static route.
+  decorator: checkpoint-gaia-create-static-route-decorator
+  working-directory: checkpoint-gaia/create-static-route
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - create
+- name: checkpoint-gaia-set-hostname
+  type: ansible-playbook
+  description: Set the Gaia hostname.
+  decorator: checkpoint-gaia-set-hostname-decorator
+  working-directory: checkpoint-gaia/set-hostname
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - create
+- name: checkpoint-gaia-set-dns
+  type: ansible-playbook
+  description: Set Gaia DNS servers.
+  decorator: checkpoint-gaia-set-dns-decorator
+  working-directory: checkpoint-gaia/set-dns
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - create
+- name: checkpoint-gaia-set-ntp
+  type: ansible-playbook
+  description: Enable NTP with a server.
+  decorator: checkpoint-gaia-set-ntp-decorator
+  working-directory: checkpoint-gaia/set-ntp
+  playbooks:
+  - playbook.yml
+  repository: chinholio-ansible-playbooks
+  tags:
+  - checkpoint-gaia
+  - create
+decorators:
+- name: cisco-ios-get-facts-decorator
+  description: Arguments for cisco-ios-get-facts
+  schema:
+    $id: cisco-ios-get-facts
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      enable_password:
+        type: string
+        description: Enable password, if required.
+        format: password
+        writeOnly: true
+      gather_subset:
+        type: array
+        description: Legacy fact subsets to gather.
+        default:
+        - min
+        - hardware
+        - interfaces
+        items:
+          type: string
+      gather_network_resources:
+        type: array
+        description: Network resource facts to gather.
+        default:
+        - vlans
+        - interfaces
+        - l3_interfaces
+        items:
+          type: string
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: cisco-ios-run-show-commands-decorator
+  description: Arguments for cisco-ios-run-show-commands
+  schema:
+    $id: cisco-ios-run-show-commands
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      enable_password:
+        type: string
+        description: Enable password, if required.
+        format: password
+        writeOnly: true
+      show_commands:
+        type: array
+        description: Show commands to run. Each must start with 'show'.
+        examples:
+        - - show version
+          - show ip interface brief
+        items:
+          type: string
+          pattern: ^ *show( |$)
+        minItems: 1
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - show_commands
+    additionalProperties: false
+- name: cisco-ios-backup-config-decorator
+  description: Arguments for cisco-ios-backup-config
+  schema:
+    $id: cisco-ios-backup-config
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      enable_password:
+        type: string
+        description: Enable password, if required.
+        format: password
+        writeOnly: true
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: cisco-ios-get-vlans-decorator
+  description: Arguments for cisco-ios-get-vlans
+  schema:
+    $id: cisco-ios-get-vlans
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      enable_password:
+        type: string
+        description: Enable password, if required.
+        format: password
+        writeOnly: true
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: cisco-ios-get-interfaces-decorator
+  description: Arguments for cisco-ios-get-interfaces
+  schema:
+    $id: cisco-ios-get-interfaces
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      enable_password:
+        type: string
+        description: Enable password, if required.
+        format: password
+        writeOnly: true
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: cisco-ios-get-static-routes-decorator
+  description: Arguments for cisco-ios-get-static-routes
+  schema:
+    $id: cisco-ios-get-static-routes
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      enable_password:
+        type: string
+        description: Enable password, if required.
+        format: password
+        writeOnly: true
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: cisco-ios-create-vlans-decorator
+  description: Arguments for cisco-ios-create-vlans
+  schema:
+    $id: cisco-ios-create-vlans
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      enable_password:
+        type: string
+        description: Enable password, if required.
+        format: password
+        writeOnly: true
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      vlans:
+        type: array
+        description: VLANs to configure.
+        examples:
+        - - vlan_id: 100
+            name: example_vlan
+        items:
+          type: object
+          properties:
+            vlan_id:
+              type: integer
+              description: VLAN ID.
+              minimum: 1
+            name:
+              type: string
+              description: VLAN name.
+          required:
+          - vlan_id
+          additionalProperties: false
+        minItems: 1
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - vlans
+    additionalProperties: false
+- name: cisco-ios-create-l3-interface-decorator
+  description: Arguments for cisco-ios-create-l3-interface
+  schema:
+    $id: cisco-ios-create-l3-interface
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      enable_password:
+        type: string
+        description: Enable password, if required.
+        format: password
+        writeOnly: true
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      interface_name:
+        type: string
+        description: Interface name.
+        examples:
+        - Vlan100
+      ipv4_address:
+        type: string
+        description: IPv4 address in CIDR notation.
+        examples:
+        - 10.0.100.1/24
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - interface_name
+    - ipv4_address
+    additionalProperties: false
+- name: cisco-ios-create-static-route-decorator
+  description: Arguments for cisco-ios-create-static-route
+  schema:
+    $id: cisco-ios-create-static-route
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      enable_password:
+        type: string
+        description: Enable password, if required.
+        format: password
+        writeOnly: true
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      route_dest:
+        type: string
+        description: Destination prefix in CIDR notation.
+        examples:
+        - 10.20.0.0/16
+      route_next_hop:
+        type: string
+        description: Next-hop IPv4 address.
+        examples:
+        - 10.0.100.254
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - route_dest
+    - route_next_hop
+    additionalProperties: false
+- name: cisco-ios-push-config-decorator
+  description: Arguments for cisco-ios-push-config
+  schema:
+    $id: cisco-ios-push-config
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      enable_password:
+        type: string
+        description: Enable password, if required.
+        format: password
+        writeOnly: true
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      config_lines:
+        type: array
+        description: Configuration lines to apply.
+        examples:
+        - - description managed-by-itential
+        items:
+          type: string
+        minItems: 1
+      parents:
+        type: array
+        description: Parent context lines, e.g. the interface to enter.
+        examples:
+        - - interface Loopback100
+        items:
+          type: string
+      save_when:
+        type: string
+        description: When to save the running config to startup.
+        enum:
+        - never
+        - always
+        - modified
+        - changed
+        default: modified
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - config_lines
+    additionalProperties: false
+- name: cisco-nxos-get-facts-decorator
+  description: Arguments for cisco-nxos-get-facts
+  schema:
+    $id: cisco-nxos-get-facts
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      gather_subset:
+        type: array
+        description: Legacy fact subsets to gather.
+        default:
+        - min
+        - hardware
+        - interfaces
+        items:
+          type: string
+      gather_network_resources:
+        type: array
+        description: Network resource facts to gather.
+        default:
+        - vlans
+        - interfaces
+        - l3_interfaces
+        items:
+          type: string
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: cisco-nxos-run-show-commands-decorator
+  description: Arguments for cisco-nxos-run-show-commands
+  schema:
+    $id: cisco-nxos-run-show-commands
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      show_commands:
+        type: array
+        description: Show commands to run. Each must start with 'show'.
+        examples:
+        - - show version
+          - show ip interface brief
+        items:
+          type: string
+          pattern: ^ *show( |$)
+        minItems: 1
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - show_commands
+    additionalProperties: false
+- name: cisco-nxos-backup-config-decorator
+  description: Arguments for cisco-nxos-backup-config
+  schema:
+    $id: cisco-nxos-backup-config
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: cisco-nxos-get-vlans-decorator
+  description: Arguments for cisco-nxos-get-vlans
+  schema:
+    $id: cisco-nxos-get-vlans
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: cisco-nxos-get-interfaces-decorator
+  description: Arguments for cisco-nxos-get-interfaces
+  schema:
+    $id: cisco-nxos-get-interfaces
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: cisco-nxos-get-static-routes-decorator
+  description: Arguments for cisco-nxos-get-static-routes
+  schema:
+    $id: cisco-nxos-get-static-routes
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: cisco-nxos-create-vlans-decorator
+  description: Arguments for cisco-nxos-create-vlans
+  schema:
+    $id: cisco-nxos-create-vlans
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      vlans:
+        type: array
+        description: VLANs to configure.
+        examples:
+        - - vlan_id: 100
+            name: example_vlan
+        items:
+          type: object
+          properties:
+            vlan_id:
+              type: integer
+              description: VLAN ID.
+              minimum: 1
+            name:
+              type: string
+              description: VLAN name.
+          required:
+          - vlan_id
+          additionalProperties: false
+        minItems: 1
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - vlans
+    additionalProperties: false
+- name: cisco-nxos-create-l3-interface-decorator
+  description: Arguments for cisco-nxos-create-l3-interface
+  schema:
+    $id: cisco-nxos-create-l3-interface
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      interface_name:
+        type: string
+        description: Interface name.
+        examples:
+        - Ethernet1/1
+      ipv4_address:
+        type: string
+        description: IPv4 address in CIDR notation.
+        examples:
+        - 10.0.100.1/24
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - interface_name
+    - ipv4_address
+    additionalProperties: false
+- name: cisco-nxos-create-static-route-decorator
+  description: Arguments for cisco-nxos-create-static-route
+  schema:
+    $id: cisco-nxos-create-static-route
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      route_dest:
+        type: string
+        description: Destination prefix in CIDR notation.
+        examples:
+        - 10.20.0.0/16
+      route_next_hop:
+        type: string
+        description: Next-hop IPv4 address.
+        examples:
+        - 10.0.100.254
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - route_dest
+    - route_next_hop
+    additionalProperties: false
+- name: cisco-nxos-push-config-decorator
+  description: Arguments for cisco-nxos-push-config
+  schema:
+    $id: cisco-nxos-push-config
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 22
+      host_key_checking:
+        type: boolean
+        description: Verify the SSH host key.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      config_lines:
+        type: array
+        description: Configuration lines to apply.
+        examples:
+        - - description managed-by-itential
+        items:
+          type: string
+        minItems: 1
+      parents:
+        type: array
+        description: Parent context lines, e.g. the interface to enter.
+        examples:
+        - - interface Loopback100
+        items:
+          type: string
+      save_when:
+        type: string
+        description: When to save the running config to startup.
+        enum:
+        - never
+        - always
+        - modified
+        - changed
+        default: modified
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - config_lines
+    additionalProperties: false
+- name: f5os-get-device-info-decorator
+  description: Arguments for f5os-get-device-info
+  schema:
+    $id: f5os-get-device-info
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 8888
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      gather_subset:
+        type: array
+        description: F5OS info subsets to gather.
+        default:
+        - system-info
+        - interfaces
+        - lag-interfaces
+        - vlans
+        - tenants-info
+        - tenant-images
+        examples:
+        - - system-info
+          - vlans
+        items:
+          type: string
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: f5os-get-vlans-decorator
+  description: Arguments for f5os-get-vlans
+  schema:
+    $id: f5os-get-vlans
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 8888
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: f5os-get-interfaces-decorator
+  description: Arguments for f5os-get-interfaces
+  schema:
+    $id: f5os-get-interfaces
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 8888
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: f5os-get-tenants-decorator
+  description: Arguments for f5os-get-tenants
+  schema:
+    $id: f5os-get-tenants
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 8888
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: f5os-create-vlan-decorator
+  description: Arguments for f5os-create-vlan
+  schema:
+    $id: f5os-create-vlan
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 8888
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      vlan_name:
+        type: string
+        description: VLAN name.
+        examples:
+        - vlan-100
+      vlan_id:
+        type: integer
+        description: VLAN ID.
+        minimum: 1
+        examples:
+        - 100
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - vlan_name
+    - vlan_id
+    additionalProperties: false
+- name: f5os-create-lag-decorator
+  description: Arguments for f5os-create-lag
+  schema:
+    $id: f5os-create-lag
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 8888
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      lag_name:
+        type: string
+        description: LAG name.
+        examples:
+        - lag-uplink
+      lag_members:
+        type: array
+        description: Member interfaces.
+        examples:
+        - - '1.0'
+          - '2.0'
+        items:
+          type: string
+        minItems: 1
+      lag_type:
+        type: string
+        description: LAG type.
+        enum:
+        - lacp
+        - static
+        default: lacp
+      lag_mode:
+        type: string
+        description: LACP mode.
+        enum:
+        - active
+        - passive
+        default: active
+      lag_interval:
+        type: string
+        description: LACP interval.
+        enum:
+        - slow
+        - fast
+        default: slow
+      native_vlan:
+        type: integer
+        description: Native VLAN ID.
+        minimum: 1
+      trunk_vlans:
+        type: array
+        description: Trunk VLAN IDs.
+        default: []
+        items:
+          type: integer
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - lag_name
+    - lag_members
+    additionalProperties: false
+- name: f5os-create-tenant-decorator
+  description: Arguments for f5os-create-tenant
+  schema:
+    $id: f5os-create-tenant
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 8888
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      tenant_name:
+        type: string
+        description: Tenant name.
+        examples:
+        - tenant1
+      tenant_image:
+        type: string
+        description: Tenant image name.
+      tenant_nodes:
+        type: array
+        description: Node IDs.
+        default:
+        - 1
+        items:
+          type: integer
+      tenant_mgmt_ip:
+        type: string
+        description: Tenant management IP.
+        examples:
+        - 192.0.2.50
+      tenant_mgmt_prefix:
+        type: integer
+        description: Management prefix length.
+        examples:
+        - 24
+      tenant_mgmt_gateway:
+        type: string
+        description: Management gateway.
+        examples:
+        - 192.0.2.1
+      tenant_vlans:
+        type: array
+        description: VLAN IDs for the tenant.
+        default: []
+        items:
+          type: integer
+      tenant_cpu_cores:
+        type: integer
+        description: vCPU cores.
+        default: 4
+      tenant_memory:
+        type: integer
+        description: Memory in MB.
+        default: 14848
+      tenant_running_state:
+        type: string
+        description: Desired running state.
+        enum:
+        - configured
+        - provisioned
+        - deployed
+        default: configured
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - tenant_name
+    - tenant_image
+    - tenant_mgmt_ip
+    - tenant_mgmt_prefix
+    - tenant_mgmt_gateway
+    additionalProperties: false
+- name: f5-bigip-get-device-info-decorator
+  description: Arguments for f5-bigip-get-device-info
+  schema:
+    $id: f5-bigip-get-device-info
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      gather_subset:
+        type: array
+        description: BIG-IP info subsets.
+        default:
+        - system-info
+        - interfaces
+        - vlans
+        - self-ips
+        - nodes
+        - ltm-pools
+        - virtual-servers
+        items:
+          type: string
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: f5-bigip-get-pools-decorator
+  description: Arguments for f5-bigip-get-pools
+  schema:
+    $id: f5-bigip-get-pools
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: f5-bigip-get-virtual-servers-decorator
+  description: Arguments for f5-bigip-get-virtual-servers
+  schema:
+    $id: f5-bigip-get-virtual-servers
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: f5-bigip-get-nodes-decorator
+  description: Arguments for f5-bigip-get-nodes
+  schema:
+    $id: f5-bigip-get-nodes
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: f5-bigip-get-networking-decorator
+  description: Arguments for f5-bigip-get-networking
+  schema:
+    $id: f5-bigip-get-networking
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: f5-bigip-create-vlan-decorator
+  description: Arguments for f5-bigip-create-vlan
+  schema:
+    $id: f5-bigip-create-vlan
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      vlan_name:
+        type: string
+        description: VLAN name.
+        examples:
+        - internal
+      vlan_tag:
+        type: integer
+        description: VLAN tag.
+        minimum: 1
+        examples:
+        - 100
+      untagged_interfaces:
+        type: array
+        description: Untagged interfaces.
+        examples:
+        - - '1.1'
+        items:
+          type: string
+      tagged_interfaces:
+        type: array
+        description: Tagged interfaces.
+        items:
+          type: string
+      partition:
+        type: string
+        description: BIG-IP partition.
+        default: Common
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - vlan_name
+    - vlan_tag
+    additionalProperties: false
+- name: f5-bigip-create-self-ip-decorator
+  description: Arguments for f5-bigip-create-self-ip
+  schema:
+    $id: f5-bigip-create-self-ip
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      selfip_name:
+        type: string
+        description: Self IP name.
+        examples:
+        - internal-selfip
+      selfip_address:
+        type: string
+        description: Self IP address.
+        examples:
+        - 10.0.100.5
+      selfip_netmask:
+        type: string
+        description: Netmask.
+        examples:
+        - 255.255.255.0
+      vlan_name:
+        type: string
+        description: VLAN to attach to.
+        examples:
+        - internal
+      allow_service:
+        type: string
+        description: Port lockdown.
+        default: default
+      traffic_group:
+        type: string
+        description: Traffic group.
+      partition:
+        type: string
+        description: BIG-IP partition.
+        default: Common
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - selfip_name
+    - selfip_address
+    - selfip_netmask
+    - vlan_name
+    additionalProperties: false
+- name: f5-bigip-create-node-decorator
+  description: Arguments for f5-bigip-create-node
+  schema:
+    $id: f5-bigip-create-node
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      node_name:
+        type: string
+        description: Node name.
+        examples:
+        - web01
+      node_address:
+        type: string
+        description: Node IP address.
+        examples:
+        - 10.0.100.10
+      partition:
+        type: string
+        description: BIG-IP partition.
+        default: Common
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - node_name
+    - node_address
+    additionalProperties: false
+- name: f5-bigip-create-pool-decorator
+  description: Arguments for f5-bigip-create-pool
+  schema:
+    $id: f5-bigip-create-pool
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      pool_name:
+        type: string
+        description: Pool name.
+        examples:
+        - web_pool
+      lb_method:
+        type: string
+        description: Load balancing method.
+        default: round-robin
+      pool_monitors:
+        type: array
+        description: Health monitors.
+        default:
+        - /Common/http
+        items:
+          type: string
+      pool_members:
+        type: array
+        description: Pool members.
+        examples:
+        - - address: 10.0.100.10
+            port: 80
+        items:
+          type: object
+          properties:
+            address:
+              type: string
+              description: Member IP address.
+            port:
+              type: integer
+              description: Member port.
+              minimum: 0
+          required:
+          - address
+          - port
+          additionalProperties: false
+        minItems: 1
+      partition:
+        type: string
+        description: BIG-IP partition.
+        default: Common
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - pool_name
+    - pool_members
+    additionalProperties: false
+- name: f5-bigip-create-virtual-server-decorator
+  description: Arguments for f5-bigip-create-virtual-server
+  schema:
+    $id: f5-bigip-create-virtual-server
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      vs_name:
+        type: string
+        description: Virtual server name.
+        examples:
+        - web_vs
+      vs_destination:
+        type: string
+        description: Destination IP address.
+        examples:
+        - 10.0.200.10
+      vs_port:
+        type: integer
+        description: Destination port.
+        minimum: 0
+        examples:
+        - 80
+      pool_name:
+        type: string
+        description: Default pool.
+      vs_profiles:
+        type: array
+        description: Profiles to attach.
+        default:
+        - http
+        items:
+          type: string
+      vs_snat:
+        type: string
+        description: 'SNAT setting: none, automap or a pool name.'
+        default: automap
+      partition:
+        type: string
+        description: BIG-IP partition.
+        default: Common
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - vs_name
+    - vs_destination
+    - vs_port
+    additionalProperties: false
+- name: f5-bigip-save-config-decorator
+  description: Arguments for f5-bigip-save-config
+  schema:
+    $id: f5-bigip-save-config
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: checkpoint-gaia-get-version-decorator
+  description: Arguments for checkpoint-gaia-get-version
+  schema:
+    $id: checkpoint-gaia-get-version
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: checkpoint-gaia-get-hostname-decorator
+  description: Arguments for checkpoint-gaia-get-hostname
+  schema:
+    $id: checkpoint-gaia-get-hostname
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: checkpoint-gaia-get-interfaces-decorator
+  description: Arguments for checkpoint-gaia-get-interfaces
+  schema:
+    $id: checkpoint-gaia-get-interfaces
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: checkpoint-gaia-get-vlan-interfaces-decorator
+  description: Arguments for checkpoint-gaia-get-vlan-interfaces
+  schema:
+    $id: checkpoint-gaia-get-vlan-interfaces
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: checkpoint-gaia-get-static-routes-decorator
+  description: Arguments for checkpoint-gaia-get-static-routes
+  schema:
+    $id: checkpoint-gaia-get-static-routes
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: checkpoint-gaia-get-dns-decorator
+  description: Arguments for checkpoint-gaia-get-dns
+  schema:
+    $id: checkpoint-gaia-get-dns
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: checkpoint-gaia-get-ntp-decorator
+  description: Arguments for checkpoint-gaia-get-ntp
+  schema:
+    $id: checkpoint-gaia-get-ntp
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+    required:
+    - device_host
+    - device_username
+    - device_password
+    additionalProperties: false
+- name: checkpoint-gaia-create-vlan-interface-decorator
+  description: Arguments for checkpoint-gaia-create-vlan-interface
+  schema:
+    $id: checkpoint-gaia-create-vlan-interface
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      vlan_interface_name:
+        type: string
+        description: VLAN interface as <parent>.<vlan id>.
+        pattern: ^.+\.[0-9]+$
+        examples:
+        - eth1.100
+      ipv4_address:
+        type: string
+        description: IPv4 address.
+        examples:
+        - 10.0.100.1
+      ipv4_mask_length:
+        type: integer
+        description: Mask length.
+        minimum: 1
+        examples:
+        - 24
+      comments:
+        type: string
+        description: Comment.
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - vlan_interface_name
+    - ipv4_address
+    - ipv4_mask_length
+    additionalProperties: false
+- name: checkpoint-gaia-create-static-route-decorator
+  description: Arguments for checkpoint-gaia-create-static-route
+  schema:
+    $id: checkpoint-gaia-create-static-route
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      route_address:
+        type: string
+        description: Destination network.
+        examples:
+        - 10.20.0.0
+      route_mask_length:
+        type: integer
+        description: Mask length.
+        minimum: 0
+        examples:
+        - 16
+      route_gateway:
+        type: string
+        description: Next-hop gateway.
+        examples:
+        - 10.0.100.254
+      route_priority:
+        type: integer
+        description: Next-hop priority.
+        minimum: 1
+        default: 1
+      comment:
+        type: string
+        description: Comment.
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - route_address
+    - route_mask_length
+    - route_gateway
+    additionalProperties: false
+- name: checkpoint-gaia-set-hostname-decorator
+  description: Arguments for checkpoint-gaia-set-hostname
+  schema:
+    $id: checkpoint-gaia-set-hostname
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      gaia_hostname:
+        type: string
+        description: New hostname.
+        examples:
+        - gw01
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - gaia_hostname
+    additionalProperties: false
+- name: checkpoint-gaia-set-dns-decorator
+  description: Arguments for checkpoint-gaia-set-dns
+  schema:
+    $id: checkpoint-gaia-set-dns
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      dns_primary:
+        type: string
+        description: Primary DNS server.
+        examples:
+        - 192.0.2.53
+      dns_secondary:
+        type: string
+        description: Secondary DNS server.
+      dns_tertiary:
+        type: string
+        description: Tertiary DNS server.
+      dns_suffix:
+        type: string
+        description: DNS suffix.
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - dns_primary
+    additionalProperties: false
+- name: checkpoint-gaia-set-ntp-decorator
+  description: Arguments for checkpoint-gaia-set-ntp
+  schema:
+    $id: checkpoint-gaia-set-ntp
+    $schema: https://json-schema.org/draft/2020-12/schema
+    type: object
+    properties:
+      device_host:
+        type: string
+        description: Hostname or IP of the target device.
+        examples:
+        - 192.0.2.10
+      device_username:
+        type: string
+        description: Device username.
+        examples:
+        - admin
+      device_password:
+        type: string
+        description: Device password.
+        format: password
+        writeOnly: true
+      device_port:
+        type: integer
+        description: Management port.
+        minimum: 1
+        default: 443
+      validate_certs:
+        type: boolean
+        description: Validate the device TLS certificate.
+        default: false
+      dry_run:
+        type: boolean
+        description: Run in check mode and make no changes.
+        default: false
+      ntp_server:
+        type: string
+        description: NTP server address.
+        examples:
+        - pool.ntp.org
+      ntp_server_type:
+        type: string
+        description: Server type.
+        enum:
+        - primary
+        - secondary
+        - server
+        - pool
+        default: pool
+      ntp_version:
+        type: integer
+        description: NTP version.
+        default: 4
+    required:
+    - device_host
+    - device_username
+    - device_password
+    - ntp_server
+    additionalProperties: false

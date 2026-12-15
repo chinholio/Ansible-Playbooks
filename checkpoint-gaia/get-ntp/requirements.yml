@@ -1,0 +1,6 @@
+---
+collections:
+  - name: check_point.gaia
+    version: ">=8.0.0"
+  - name: ansible.netcommon
+    version: ">=8.0.0"
